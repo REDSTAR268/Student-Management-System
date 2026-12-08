@@ -1,0 +1,639 @@
+@import "tailwindcss";
+
+/* =========================================
+   SHARED THEME SYSTEM
+========================================= */
+
+.theme-surface {
+  position: relative;
+  isolation: isolate;
+  background: var(--app-background);
+  color: var(--app-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+:root {
+  --app-background: #080d1a;
+  --app-panel: #0d1528;
+  --app-text: #f1f5f9;
+  --app-muted: #94a3b8;
+  --app-border: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="dark"] {
+  --app-background: #080d1a;
+  --app-panel: #0d1528;
+  --app-text: #f1f5f9;
+  --app-muted: #94a3b8;
+  --app-border: rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="light"] {
+  --app-background: #f1f7ff;
+  --app-panel: #ffffff;
+  --app-text: #172554;
+  --app-muted: #64748b;
+  --app-border: rgba(59, 130, 246, 0.16);
+}
+
+/* =========================================
+   ANIMATED BACKGROUND
+========================================= */
+
+.animated-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.background-particle {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.star-particle {
+  border-radius: 50%;
+  background: #dbeafe;
+  box-shadow:
+    0 0 5px rgba(147, 197, 253, 0.8),
+    0 0 12px rgba(59, 130, 246, 0.4);
+  opacity: 0.7;
+}
+
+.star-twinkle {
+  animation-name: sharedStarTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.star-drift {
+  animation-name: sharedStarDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes sharedStarTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes sharedStarDrift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  10%, 90% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-45vw, 45vh);
+  }
+}
+
+
+/* =========================================
+   HIGH-QUALITY SNOWFALL
+========================================= */
+
+.snow-particle {
+  display: block;
+  width: max-content;
+  height: max-content;
+  border-radius: 0;
+  background: transparent;
+
+  color: #ffffff;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.95),
+    0 0 9px rgba(147, 197, 253, 0.85),
+    0 0 17px rgba(96, 165, 250, 0.45);
+
+  will-change: transform, opacity;
+}
+
+.snow-fall {
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate3d(
+      calc(var(--snow-drift) * 0.35),
+      25vh,
+      0
+    ) rotate(calc(var(--snow-rotation) * 0.25));
+  }
+
+  50% {
+    transform: translate3d(
+      calc(var(--snow-drift) * 0.7),
+      55vh,
+      0
+    ) rotate(calc(var(--snow-rotation) * 0.6));
+  }
+
+  75% {
+    transform: translate3d(
+      calc(var(--snow-drift) * 0.85),
+      85vh,
+      0
+    ) rotate(calc(var(--snow-rotation) * 0.8));
+  }
+
+  100% {
+    transform: translate3d(
+      var(--snow-drift),
+      110vh,
+      0
+    ) rotate(var(--snow-rotation));
+  }
+}
+
+
+/* =========================================
+   AUTHENTICATION THEME
+========================================= */
+
+.auth-screen {
+  background: var(--app-background);
+  color: var(--app-text);
+}
+
+.auth-screen > .animated-background {
+  position: fixed;
+}
+
+.auth-form-panel {
+  z-index: 1;
+  background: var(--app-background);
+}
+
+:root[data-theme="light"] .auth-form-panel {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+:root[data-theme="light"] .space-panel {
+  background:
+    linear-gradient(
+      135deg,
+      #eaf4ff 0%,
+      #dcecff 50%,
+      #f5faff 100%
+    );
+}
+
+:root[data-theme="light"] .space-panel h1,
+:root[data-theme="light"] .space-panel h2,
+:root[data-theme="light"] .space-panel h3 {
+  color: #172554;
+}
+
+:root[data-theme="light"] .space-panel p {
+  color: #526783;
+}
+
+:root[data-theme="light"] .space-vignette {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(191, 219, 254, 0.12)
+  );
+}
+
+:root[data-theme="light"] .space-glow-one {
+  background: rgba(96, 165, 250, 0.2);
+}
+
+:root[data-theme="light"] .space-glow-two {
+  background: rgba(147, 197, 253, 0.2);
+}
+
+/* =========================================
+   DASHBOARD THEME
+========================================= */
+
+.dashboard-screen {
+  background: var(--app-background);
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] .dashboard-screen {
+  background: #f1f7ff;
+}
+
+/* Dashboard panels */
+:root[data-theme="light"] .dashboard-screen [class*="bg-[#080D1A]"],
+:root[data-theme="light"] .dashboard-screen [class*="bg-[#080d1a]"],
+:root[data-theme="light"] .dashboard-screen [class*="bg-[#0D1528]"],
+:root[data-theme="light"] .dashboard-screen [class*="bg-[#0d1528]"],
+:root[data-theme="light"] .dashboard-screen [class*="bg-[#111B30]"],
+:root[data-theme="light"] .dashboard-screen [class*="bg-[#111b30]"] {
+  background-color: #ffffff;
+}
+
+/* Dashboard borders */
+:root[data-theme="light"] .dashboard-screen [class*="border-white/10"] {
+  border-color: rgba(59, 130, 246, 0.16);
+}
+
+/* Dashboard text */
+:root[data-theme="light"] .dashboard-screen [class*="text-white"],
+:root[data-theme="light"] .dashboard-screen [class*="text-slate-100"],
+:root[data-theme="light"] .dashboard-screen [class*="text-slate-200"],
+:root[data-theme="light"] .dashboard-screen [class*="text-slate-300"] {
+  color: #1e3a5f;
+}
+
+:root[data-theme="light"] .dashboard-screen [class*="text-slate-400"],
+:root[data-theme="light"] .dashboard-screen [class*="text-slate-500"] {
+  color: #64748b;
+}
+
+/* Keep blue buttons readable */
+:root[data-theme="light"] .dashboard-screen button[class*="bg-blue-"],
+:root[data-theme="light"] .dashboard-screen a[class*="bg-blue-"] {
+  color: #ffffff;
+}
+
+/* =========================================
+   SETTINGS PAGE
+========================================= */
+
+.settings-page {
+  position: relative;
+  z-index: 1;
+}
+
+.theme-card {
+  border-color: var(--app-border);
+  background: var(--app-panel);
+}
+
+.settings-heading {
+  color: var(--app-text);
+}
+
+.settings-muted {
+  color: var(--app-muted);
+}
+
+.theme-option {
+  border-color: var(--app-border);
+  background: var(--app-background);
+}
+
+.theme-option:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.theme-option-active {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2);
+}
+
+.theme-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 55px;
+  padding: 12px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.theme-preview span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dark-preview {
+  background: #080d1a;
+}
+
+.dark-preview span {
+  background: #93c5fd;
+  box-shadow: 0 0 8px #60a5fa;
+}
+
+.light-preview {
+  background: #eaf4ff;
+}
+
+.light-preview span {
+  background: #ffffff;
+  box-shadow: 0 0 5px #93c5fd;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-background *,
+  .animated-background {
+    animation: none !important;
+  }
+
+  .theme-surface {
+    transition: none;
+  }
+}
+
+/* Keep animations visible inside both authentication panels */
+
+.auth-form-panel,
+.space-panel {
+  position: relative;
+  isolation: isolate;
+}
+
+.auth-form-panel > .animated-background,
+.space-panel > .animated-background {
+  z-index: 0;
+}
+
+/* Allow the animations to show through the form background */
+
+:root[data-theme="dark"] .auth-form-panel {
+  background: rgba(8, 14, 28, 0.94);
+}
+
+:root[data-theme="light"] .auth-form-panel {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+
+/* =========================================
+   AUTHENTICATION LAYOUT RESTORATION
+========================================= */
+
+.auth-screen {
+  width: 100%;
+  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
+}
+
+.space-panel {
+  display: none;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 48px;
+  background: #080d1a;
+}
+
+.auth-form-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  height: 100vh;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 36px 24px;
+}
+
+.auth-form-content {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 420px;
+  min-height: max-content;
+  margin: auto;
+}
+
+.auth-mobile-brand,
+.auth-copyright {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-mobile-brand {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 30px;
+}
+
+.auth-copyright {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 28px;
+  text-align: center;
+}
+
+/* Keep decorative elements behind the content */
+
+.space-panel > .space-glow-one,
+.space-panel > .space-glow-two,
+.space-panel > .space-vignette {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.space-panel > .relative {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep animation behind the form */
+
+.auth-form-panel > .animated-background,
+.space-panel > .animated-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Desktop layout */
+
+@media (min-width: 1024px) {
+  .auth-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(500px, 550px);
+  }
+
+  .space-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .auth-form-panel {
+    padding: 40px 35px;
+  }
+
+  .auth-mobile-brand {
+    display: none;
+  }
+}
+
+/* Mobile and tablet layout */
+
+@media (max-width: 1023px) {
+  .space-panel {
+    display: none;
+  }
+
+  .auth-form-panel {
+    padding: 30px 20px;
+  }
+
+  .auth-form-content {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+/* Preserve light and dark backgrounds */
+
+:root[data-theme="dark"] .space-panel {
+  background: #080d1a;
+}
+
+:root[data-theme="light"] .space-panel {
+  background: linear-gradient(
+    135deg,
+    #eaf4ff 0%,
+    #dcecff 50%,
+    #f5faff 100%
+  );
+}
+
+:root[data-theme="dark"] .auth-form-panel {
+  background: rgba(8, 14, 28, 0.94);
+}
+
+:root[data-theme="light"] .auth-form-panel {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+
+/* =========================================
+   REMOVE GLOBAL PAGE SCROLL
+========================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.auth-screen {
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.auth-grid {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Only the authentication form panel can scroll */
+
+.auth-form-panel {
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Dashboard also stays inside the screen */
+
+.dashboard-screen {
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+
+/* =========================================
+   LEFT AUTH PANEL - FIT ALL CONTENT
+========================================= */
+
+@media (min-width: 1024px) {
+  .space-panel {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(20px, 4vh, 48px);
+    gap: 16px;
+  }
+
+  .space-panel > .relative {
+    min-height: 0;
+    flex-shrink: 1;
+  }
+
+  .space-panel h1 {
+    font-size: clamp(1.7rem, 2.5vw, 2.5rem);
+  }
+
+  .space-panel h2 {
+    font-size: clamp(1.4rem, 2vw, 2rem);
+  }
+
+  .space-panel p {
+    line-height: 1.6;
+  }
+}
+
